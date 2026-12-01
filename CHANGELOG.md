@@ -7,6 +7,7 @@
 - **Client-facing review:** reviewers check for plain language, AI reviewers identified as AI, verified authorship, and test-method artifacts kept apart from findings. `templates/agents/domain-reviewer.md` gains the matching line.
 - **Restructure gate:** reviewed text that is shortened or reorganised is script-checked for lost figures and quotes, then re-reviewed.
 - **Existing installs:** run `install.sh --update`. Reviewer copies already in a project aren't changed.
+- **Docs:** a second case study, [building an evals system for a chatbot](docs/case-study-eval.md), with a matching README section and FAQ entry.
 
 ## 1.2.2 (2026-11-30)
 

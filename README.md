@@ -53,7 +53,7 @@ It plans the work, proposes the specialist reviewers your task needs, and **stop
 
 - **Small nodes.** One input, one output, one check per job.
 - **The builder never grades its own work.** A separate verifier, which cannot edit files, re-runs the check and reads the diff for weakened or circular tests.
-- **Specialists with a veto.** At planning, `/graph-run` lists the judgment your tests can't make (fairness, voice, design, security, motivation) and proposes an expert reviewer for each gap. You accept, drop or add. Their must-fix items go back to the node that caused them.
+- **Specialists with a veto.** At planning, `/graph-run` lists the judgment your tests can't make (fairness, voice, design, motivation) and proposes an expert reviewer for each gap, plus a security reviewer in every plan by default. You accept, drop or add. Their must-fix items go back to the node that caused them.
 - **A hard gate.** A Stop hook won't let the lead finish while tests, typecheck or build fail.
 - **Memory lives in files, not chat.** `graph.md`, `checks.md` and `progress.md` let any session pause and resume the run.
 - **You are a gate, not a spectator.** Machines gate correctness. You gate taste, scope and risk.
@@ -174,11 +174,14 @@ Agents defined only in a session's context, and protocols kept in a folder outsi
 
 Built a good one? [Share it](https://github.com/jeremywight/graph-run/issues/new?template=share-a-specialist.md).
 
-## Security: three layers, not one review
+## Security: four layers, not one review
 
-1. **Every stop: machine checks.** Dependency audit, secret scan, no tracked `.env` files, risky-sink searches, and tests that pin controls like security headers. See [`examples/gate-commands.security`](examples/gate-commands.security).
-2. **New attack surface: design review.** A node that adds an endpoint, user input, stored personal data, auth, a third-party script, a secret or a permission is marked `surface`. The `security-reviewer` reviews its spec *before* it's built.
-3. **Before deploy: release gate.** The `security-reviewer` reviews everything changed since the last security review, plus the system as it actually runs.
+Every plan includes a `security-reviewer` by default, even when the task looks like it has no attack surface. You can drop it at plan approval, and that choice is logged.
+
+1. **Before the first networked run: egress review.** The `security-reviewer` lists every host the code and its installed dependencies send data to, and which credential goes where. A package you approved by name can still default to its own gateway or telemetry; this catches it before a key leaves your machine.
+2. **Every stop: machine checks.** Dependency audit, secret scan, no tracked `.env` files, risky-sink searches, a check that no unapproved host appears in the code, and tests that pin controls like security headers. See [`examples/gate-commands.security`](examples/gate-commands.security).
+3. **New attack surface: design review.** A node that adds an endpoint, user input, stored personal data, auth, a third-party script or service, a secret or a permission is marked `surface`. The `security-reviewer` reviews its spec *before* it's built.
+4. **Before deploy: release gate.** The `security-reviewer` reviews everything changed since the last security review, plus the system as it actually runs.
 
 Accepting a risk is the owner's call, never the agent's.
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.2 (2026-11-30)
+
+- **Security reviewer by default:** `/graph-run` now proposes a `security-reviewer` in every plan, whatever the task, and it no longer counts toward the four specialists. Before, it was proposed only when the work added attack surface, so a task rated "low risk" could run without one. You can still drop it at plan approval; that's logged `(owner)` with your reason.
+- **New first security layer, egress review:** before the first run that calls the network, a paid API or a third-party service, the security reviewer inventories every outbound destination: the project's code and the installed packages it calls into. For each, it records what data and which credential goes there. A package approved by name is not approval of where it sends data.
+  - **Why:** in a real run, a pre-approved evaluation library defaulted to its vendor's AI gateway and sent the provider's API key there. The key had to be rotated.
+  - The security section now has four layers: egress, every stop, attack surface, release.
+- **Template:** `templates/agents/security-reviewer.md` gains an **egress mode**. It checks:
+  - credential routing;
+  - `*_BASE_URL`, proxy and gateway environment fallbacks;
+  - vendor gateway and telemetry defaults;
+  - that clients fail closed rather than silently falling back.
+- **Surface trigger:** "a call to a new external service" now marks a node `surface`. The every-stop checks suggest a gate line that fails if an unapproved host appears in the code.
+- **Existing installs:** run `install.sh --update` to get the new command. Copies of `security-reviewer.md` already in a project's `.claude/agents/` are not changed; copy the egress mode in by hand if you want it.
+
 ## 1.2.1 (2026-11-25)
 
 - **Specialists from your own agents:** when `/graph-run` writes a specialist you approved, it first looks in your user-level agents (`~/.claude/agents/`). If one fits, it copies it into the project's `.claude/agents/` (never links it), keeps its standards and constraints, and adds the project's details. Details the project doesn't need (other projects, clients, people's names, personal folders) are left out, and the owner is told what was. Otherwise it uses the kit's templates, as before. A new "started from" column in graph.md's Specialists table records the template, or the user-level path (as `~/.claude/agents/<name>.md`, never an absolute home path), the date and a short SHA-256.

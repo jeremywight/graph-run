@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.3 (2026-12-01)
+## 1.2.3 (2026-12-16)
 
 - **Owner edits:** before editing or committing a file, the lead runs `git diff` on it, keeps the owner's saved edits and names them in the commit message.
 - **Deliverables agree:** the completion checklist checks that client-facing documents agree on figures and names, with each ask stated once.

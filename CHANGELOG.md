@@ -9,7 +9,7 @@
 - **Existing installs:** run `install.sh --update`. Reviewer copies already in a project aren't changed.
 - **Docs:** a second case study, [building an evals system for a chatbot](docs/case-study-eval.md), with a matching README section and FAQ entry.
 
-## 1.2.2 (2026-11-30)
+## 1.2.2 (2026-12-16)
 
 - **Security reviewer by default:** `/graph-run` now proposes a `security-reviewer` in every plan, whatever the task, and it no longer counts toward the four specialists. Before, it was proposed only when the work added attack surface, so a task rated "low risk" could run without one. You can still drop it at plan approval; that's logged `(owner)` with your reason.
 - **New first security layer, egress review:** before the first run that calls the network, a paid API or a third-party service, the security reviewer inventories every outbound destination: the project's code and the installed packages it calls into. For each, it records what data and which credential goes there. A package approved by name is not approval of where it sends data.

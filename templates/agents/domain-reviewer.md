@@ -27,6 +27,7 @@ How you work:
 - Be specific: name the file, line, sample or date for every finding. "Could be stronger" is not a finding.
 - Separate must-fix (wrong, unfair, unsafe or ambiguous) from should-fix (weak or dull) from taste.
 - Mark each ruling certain, probable or check. Rulings marked "check" go to the owner; do not present them as settled.
+- When you review client-facing text, flag jargon left without a plain explanation, AI reviewers presented as people, credit or authorship claims nobody has checked, and artifacts of how the test was run reported as findings.
 
 Saving (usage limits can stop you at any moment; files on disk survive, unsaved work does not):
 - Write your review file early and add to it section by section.

@@ -20,7 +20,7 @@ Most multi-agent setups fail the same way. One long session tries to do everythi
 
 It's a slash command, two agents, a Stop hook and a settings file. There's no framework, server or runtime, and you can read all of it in ten minutes.
 
-> **Proof, not a demo.** Its first real run built [The Matchmaker](https://playthematchmaker.com), a live daily puzzle game: 18 planned nodes, the kit's two agents, the specialists the lead created for that project (a puzzle master and a UI designer), and two more found along the way with the owner's help (an Austen expert and a game designer), 507 tests. The gate blocked the agent 40 times, and the owner made 16 logged decisions. [Read what happened](docs/case-study.md), failures included.
+> **Proof, not a demo.** Its first real run built [The Matchmaker](https://playthematchmaker.com), a live daily puzzle game: 18 planned nodes, the kit's two agents, the specialists the lead created for that project (a puzzle master and a UI designer), and two more found along the way with the owner's help (an Austen expert and a game designer), 507 tests. The gate blocked the agent 40 times, and the owner made 16 logged decisions. [Read what happened](docs/case-study.md), failures included. Its second built an evaluation system for a client's domain-specific chatbot: 11 nodes, a domain expert and a methodology reviewer gating the design before any code, two AI judges checked against human labels, and 363 tests. [Read that one too](docs/case-study-eval.md).
 
 ## Quickstart
 
@@ -57,6 +57,19 @@ It plans the work, proposes the specialist reviewers your task needs, and **stop
 - **A hard gate.** A Stop hook won't let the lead finish while tests, typecheck or build fail.
 - **Memory lives in files, not chat.** `graph.md`, `checks.md` and `progress.md` let any session pause and resume the run.
 - **You are a gate, not a spectator.** Machines gate correctness. You gate taste, scope and risk.
+
+## Not just apps: evaluation systems
+
+graph-run can build the thing that tests your AI, not only the AI product. Its second run built an evaluation system for a chatbot, and the same machinery applied:
+- small nodes;
+- a verifier that re-runs the checks;
+- specialists who rule on what tests can't (a domain expert and an evaluation methodologist);
+- the owner at the gates.
+
+Three habits matter most for evals:
+- **Put the reviewers before the build.** Most of the evaluation's flaws were caught in the rubric and scoring design.
+- **Fix the rules before you see the results.** Log any later ruling as made after seeing the data.
+- **Validate the AI judges against a human.** The owner labels a blind sample, and agreement is a gate with a target.
 
 ## How a run works
 
@@ -242,6 +255,8 @@ Rows marked Weak, Partial or Medium rely partly or wholly on the prompt, and an 
 **Does it need git?** Yes. It uses git for baselines, worktrees for parallel nodes, and commits for recovery.
 
 **Does it work with my stack?** The pattern is language-agnostic. Change the allow rules in `settings.json` and the commands in `gate-commands`.
+
+**Can it build an evals system?** Yes; see the [evaluation case study](docs/case-study-eval.md). Make the case file and the scoring rules nodes with specialist pre-reviews. Make deterministic checks (numbers, formats) code nodes. Make the owner the human labeller, and treat judge-vs-human agreement as a gate.
 
 ## Known limits
 

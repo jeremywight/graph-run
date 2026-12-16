@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.3 (2026-12-01)
+
+- **Owner edits:** before editing or committing a file, the lead runs `git diff` on it, keeps the owner's saved edits and names them in the commit message.
+- **Deliverables agree:** the completion checklist checks that client-facing documents agree on figures and names, with each ask stated once.
+- **Client-facing review:** reviewers check for plain language, AI reviewers identified as AI, verified authorship, and test-method artifacts kept apart from findings. `templates/agents/domain-reviewer.md` gains the matching line.
+- **Restructure gate:** reviewed text that is shortened or reorganised is script-checked for lost figures and quotes, then re-reviewed.
+- **Existing installs:** run `install.sh --update`. Reviewer copies already in a project aren't changed.
+- **Docs:** a second case study, [building an evals system for a chatbot](docs/case-study-eval.md), with a matching README section and FAQ entry.
+
 ## 1.2.2 (2026-11-30)
 
 - **Security reviewer by default:** `/graph-run` now proposes a `security-reviewer` in every plan, whatever the task, and it no longer counts toward the four specialists. Before, it was proposed only when the work added attack surface, so a task rated "low risk" could run without one. You can still drop it at plan approval; that's logged `(owner)` with your reason.

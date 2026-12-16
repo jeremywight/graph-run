@@ -102,6 +102,11 @@ For judgment the tests cannot make (domain correctness, design quality, voice, f
 - `revise` or `reject` is a failed gate: each must-fix item goes back as a correction to the node that caused it, quoted word for word with the review path. Then the same reviewer re-checks, naming the round. Max 3 rounds per reviewer; after that, ask the owner.
 - Should-fix: do the small ones that sit inside one node; list the rest for the owner. Do not start new features.
 - If you disagree with a must-fix, record the disagreement and your reason in the decisions log rather than dropping it silently.
+- Client-facing text (reports, proposals, emails) has four more standards, and the reviewer of that text gates them:
+  - every statistical rule or caveat is explained in plain words, with no bare "pre-registered", "separated" or "confounded";
+  - every AI reviewer is identified as AI at first mention, never presented as a human expert;
+  - authorship and credit are checked against the record before they are stated;
+  - artifacts of how the test was run are kept apart from findings about the product.
 </reviewers>
 
 <security>
@@ -155,6 +160,10 @@ graph/checks.md has one row per requirement:
 Verdict is pass, fail or unresolved. Evidence is a file path or actual command output. Leave missing evidence visible. Never write pass for something nobody ran.
 Do not weaken, skip, delete or rewrite a check or test to obtain a pass.
 A check that fails at random (passes alone, fails under load) is a flake, not a pass. First fix how the test waits (await the state it checks rather than reading it at once). A tolerance on a timing or rate threshold (for example, at most 1% of cases over a limit) loosens the check: it needs the owner's approval, and the decisions log records it "(owner)" with the reason.
+When reviewed text is shortened or reorganised, it passes a fresh gate:
+- First, a script checks that every figure, ID and quoted string from the old version is still present.
+- Then the same reviewer reads the diff before the change is called done.
+The script proves the text exists, not that it is still in the right place or still qualified.
 </layer_5_gates>
 
 <layer_6_return_paths>
@@ -166,6 +175,10 @@ Learning edge: after an accepted result, or after a mistake (yours included), wr
 
 <commits>
 After each verified node: `git status --short`, `git add` the node's files and graph/ by explicit path (new files included), `git diff --cached --stat`, then commit. One commit per node, named for the node. Never commit whatever happens to be staged, files the owner is editing, or secrets.
+The owner often edits files while you work. Before you edit a file, and again before every commit, run `git diff` on it:
+- Keep the owner's saved edits. Never overwrite or revert them.
+- If the owner's edits are in a file you are committing, name them in the commit message ("Includes the owner's edit: …").
+- If the owner is still mid-edit, leave the file out and say so.
 </commits>
 
 <layer_7_completion>
@@ -174,6 +187,7 @@ Before execution, write the completion checklist into progress.md, derived from 
 - Every gate ran against the saved version.
 - Failures are fixed or explicitly reported.
 - graph.md matches the nodes that actually ran.
+- Client-facing deliverables agree with each other: figures (costs, counts, percentages, timelines), names and titles. Each ask is stated in one place, and the others point to it. Re-check all of them after any change to one, not only at the end.
 If a limit or blocker stops the run, return partial status with the exact nodes left.
 </layer_7_completion>
 

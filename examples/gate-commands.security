@@ -11,6 +11,10 @@ gitleaks detect --no-banner --redact
 # No .env files tracked by git.
 ! git ls-files | grep -E '(^|/)\.env($|\.)'
 
+# Egress: no unapproved hosts or gateway overrides in the code (list the hosts the egress review flagged;
+# a library can default to its vendor's gateway or telemetry, so name those too). Adjust the path to your stack.
+! grep -rnE 'gateway\.example-vendor\.dev|AI_GATEWAY_URL|_PROXY_URL' src
+
 # Risky sinks in front-end code (adjust the path and patterns to your stack).
 ! grep -rnE 'dangerouslySetInnerHTML|\.innerHTML\s*=|\beval\(|new Function\(' src
 
